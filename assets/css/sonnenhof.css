@@ -34,7 +34,7 @@ body {
   font-size: 17px;
   line-height: 1.65;
 }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; }
 :focus-visible { outline: 3px solid var(--honey); outline-offset: 3px; }
