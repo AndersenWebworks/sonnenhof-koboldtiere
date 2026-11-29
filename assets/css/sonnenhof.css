@@ -1116,11 +1116,95 @@ footer a { color: #fff; }
   opacity: .72;
 }
 .press-logos li { line-height: 1; }
+.pl-wdr { font-family: var(--sans); font-size: 30px; font-weight: 800; letter-spacing: .02em; }
 .pl-zeit { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: .04em; }
 .pl-ard { font-family: var(--sans); font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
 .pl-sr { font-family: var(--sans); font-size: 30px; font-weight: 800; font-style: italic; }
 .pl-dpa { font-family: var(--sans); font-size: 30px; font-weight: 700; text-transform: lowercase; }
 .pl-tvm { font-family: var(--sans); font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+
+/* WDR-Film als Aufmacher, Player lädt erst nach Klick */
+.press-video {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 52px;
+  color: #eef4ea;
+  background:
+    radial-gradient(circle at 0% 100%, rgba(255,196,61,.22), transparent 50%),
+    var(--pine-dark);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15,87,64,.28);
+}
+.press-video-player { position: relative; aspect-ratio: 16 / 9; background: #0b2f24; }
+.press-video-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.press-video-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(8,40,30,.85));
+  pointer-events: none;
+}
+.press-video-player.is-playing::after { display: none; }
+.press-video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.press-video-start {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 18px;
+  width: 100%;
+  padding: 0 40px 52px;
+  font-size: 18px;
+  color: #fff;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  text-shadow: 0 1px 8px rgba(0,0,0,.45);
+  cursor: pointer;
+}
+.press-video-icon {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  padding-left: 6px;
+  color: var(--pine-dark);
+  background: var(--honey);
+  border-radius: 50%;
+  font-size: 32px;
+  text-shadow: none;
+  box-shadow: 0 0 0 10px rgba(255,196,61,.28), 0 12px 30px rgba(0,0,0,.3);
+  transition: transform .2s ease;
+}
+.press-video-start:hover .press-video-icon,
+.press-video-start:focus-visible .press-video-icon { transform: scale(1.08); }
+.press-video-start:focus-visible { outline: 3px solid var(--honey); outline-offset: -6px; }
+.press-video-note {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 18px;
+  z-index: 2;
+  margin: 0;
+  color: #e3ece0;
+  font-size: 13px;
+}
+.press-video-note a { color: #fff; }
+.press-video-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "kicker text" "title text" "go text"; align-content: start; gap: 0 48px; padding: 38px 48px 40px; }
+.press-video-copy .press-kicker { grid-area: kicker; }
+.press-video-copy .press-feature-title { grid-area: title; }
+.press-video-copy .press-feature-text { grid-area: text; margin-top: 0; }
+.press-video-copy .press-go { grid-area: go; }
+.press-video-copy .press-feature-title { margin-bottom: 0; font-size: clamp(28px, 2.8vw, 38px); }
+.press-video-copy .press-feature-text { margin-bottom: 0; font-size: 17px; }
+.press-video-copy .press-go { text-decoration: none; }
+.press-video-copy .press-go:hover { text-decoration: underline; }
 
 .press-feature {
   display: grid;
@@ -1205,6 +1289,10 @@ footer a { color: #fff; }
 .press-card-text { margin-top: 8px; color: var(--muted); font-size: 16px; }
 .press-card .press-go { padding-top: 16px; color: var(--pine); }
 @media (max-width: 900px) {
+  .press-video-copy { display: flex; flex-direction: column; padding: 30px 26px; }
+  .press-video-copy .press-feature-text { margin-top: 16px; }
+  .press-video-start { padding: 0 22px 46px; font-size: 16px; }
+  .press-video-note { left: 22px; right: 22px; bottom: 14px; font-size: 12px; }
   .press-feature { grid-template-columns: 1fr; }
   .press-feature-image { min-height: 0; height: 56vw; max-height: 380px; }
   .press-feature-copy { padding: 32px 26px; }
@@ -1212,7 +1300,8 @@ footer a { color: #fff; }
 }
 @media (max-width: 620px) {
   .press-logos { gap: 12px 26px; }
-  .pl-zeit, .pl-ard, .pl-sr, .pl-dpa { font-size: 24px; }
+  .pl-wdr, .pl-zeit, .pl-ard, .pl-sr, .pl-dpa { font-size: 24px; }
+  .press-video-icon { width: 68px; height: 68px; font-size: 26px; }
   .pl-tvm { font-size: 16px; }
   .press-card { padding: 24px 20px 22px 86px; }
   .press-play { left: 20px; top: 24px; width: 48px; height: 48px; }

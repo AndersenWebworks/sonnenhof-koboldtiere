@@ -216,6 +216,7 @@
           <div class="section-label">Der Sonnenhof in den Medien</div>
           <h2 id="press-title">Fernsehen, Radio und die ZEIT haben über uns berichtet.</h2>
           <ul class="press-logos" aria-label="Berichte erschienen bei">
+            <li class="pl-wdr">WDR</li>
             <li class="pl-zeit">DIE ZEIT</li>
             <li class="pl-ard">ARD</li>
             <li class="pl-sr">SR</li>
@@ -223,6 +224,23 @@
             <li class="pl-tvm">TV Mittelrhein</li>
           </ul>
         </div>
+
+        <article class="press-video" aria-labelledby="wdr-title">
+          <div class="press-video-player" data-embed="https://www1.wdr.de/extern/lebenshof-fuer-tiere-mit-handicap--100.html">
+            <img src="assets/img/sonnenhof/little-bee-mit-lara.jpg" srcset="assets/img/sonnenhof/little-bee-mit-lara-640w.jpg 640w, assets/img/sonnenhof/little-bee-mit-lara-1200w.jpg 1200w, assets/img/sonnenhof/little-bee-mit-lara.jpg 1321w" sizes="(max-width: 900px) calc(100vw - 44px), 700px" width="1321" height="1200" alt="" loading="lazy">
+            <button class="press-video-start" type="button" aria-label="Film „Lebenshof für Tiere mit Handicap“ hier abspielen">
+              <span class="press-video-icon" aria-hidden="true">▶</span>
+              <span>Film abspielen · 17&nbsp;Minuten</span>
+            </button>
+            <p class="press-video-note">Beim Abspielen lädt der Player vom WDR. <a href="sonnenhof-datenschutz.html#videos">Datenschutz</a></p>
+          </div>
+          <div class="press-video-copy">
+            <span class="press-kicker">Neu · WDR · Tiere suchen ein Zuhause · 29.&nbsp;November 2026</span>
+            <h3 class="press-feature-title" id="wdr-title">Lebenshof für Tiere mit Handicap</h3>
+            <p class="press-feature-text">Kann ein Leben mit schwerer Behinderung für ein Tier lebenswert sein? Der WDR hat Lara auf dem Sonnenhof besucht: bei Hunden und Katzen, die gelähmt, blind oder auf Pflege angewiesen sind. Füttern, Medikamente, Physiotherapie und Hilfe beim Entleeren von Blase und Darm gehören jeden Tag dazu. Und trotzdem spielen die Tiere, erkunden den Hof und genießen die Nähe. Lara nennt ihr Haus einen Ort der Heilung.</p>
+            <a class="press-go" href="https://www1.wdr.de/fernsehen/tiere-suchen-ein-zuhause/lebenshof-tiere-handicap-100.html" target="_blank" rel="noopener noreferrer">Beim WDR ansehen →</a>
+          </div>
+        </article>
 
         <a class="press-feature" href="https://www.zeit.de/news/2025-08/16/lebenshof-neues-zuhause-fuer-kriegsverletzte-tiere" target="_blank" rel="noopener noreferrer">
           <span class="press-feature-image"><img src="assets/img/sonnenhof/seelenheil-lara-mit-hunden-im-schnee.jpg" srcset="assets/img/sonnenhof/seelenheil-lara-mit-hunden-im-schnee-640w.jpg 640w, assets/img/sonnenhof/seelenheil-lara-mit-hunden-im-schnee-1200w.jpg 1200w, assets/img/sonnenhof/seelenheil-lara-mit-hunden-im-schnee.jpg 1600w" sizes="(max-width: 900px) calc(100vw - 44px), 760px" width="1600" height="1068" alt="" loading="lazy"></span>
@@ -710,6 +728,20 @@
   </footer>
 
   <script>
+    // WDR-Film: Der Player lädt erst nach dem Klick, vorher geht keine Verbindung zum WDR.
+    document.querySelectorAll('.press-video-player[data-embed]').forEach((player) => {
+      player.querySelector('.press-video-start').addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = player.dataset.embed;
+        frame.title = 'WDR: Lebenshof für Tiere mit Handicap';
+        frame.allow = 'autoplay; fullscreen; picture-in-picture';
+        frame.allowFullscreen = true;
+        player.replaceChildren(frame);
+        player.classList.add('is-playing');
+        frame.focus();
+      });
+    });
+
     const menuButton = document.querySelector('.menu-button');
     const navigation = document.querySelector('.main-nav');
     menuButton.addEventListener('click', () => {
