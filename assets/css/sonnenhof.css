@@ -635,6 +635,7 @@ h2 {
 .animal-note .hunter-photo { object-position: center 38%; }
 .animal-note .mumin-photo { object-position: center 8%; }
 .animal-note .elif-photo { object-position: center 20%; }
+.animal-note .snow-photo { object-position: center 48%; }
 .animal-note figcaption {
   padding: 6px 2px 0;
   color: var(--muted);
