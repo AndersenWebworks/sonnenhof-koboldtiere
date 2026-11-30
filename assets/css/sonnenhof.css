@@ -633,6 +633,7 @@ h2 {
 .animal-note .little-bee-photo { object-position: 45% 55%; }
 .animal-note .pavel-photo { object-position: center 30%; }
 .animal-note .hunter-photo { object-position: center 38%; }
+.animal-note .mumin-photo { object-position: center 8%; }
 .animal-note figcaption {
   padding: 6px 2px 0;
   color: var(--muted);
