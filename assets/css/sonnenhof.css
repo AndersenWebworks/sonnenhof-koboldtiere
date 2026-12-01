@@ -566,12 +566,14 @@ h2 {
 .family-item p { margin: 12px 0 0; color: var(--muted); }
 
 .animals { background: var(--paper); border-top: 1px solid var(--line); }
-.animal-layout {
+.animal-head {
   display: grid;
-  grid-template-columns: .8fr 1.2fr;
+  grid-template-columns: 1fr 1fr;
   gap: 72px;
   align-items: start;
+  margin-bottom: 64px;
 }
+.animal-head .intro:first-child { margin-top: 0; }
 .animal-layout .intro { margin-top: 20px; }
 .animal-count {
   margin: 28px 0 0;
@@ -593,16 +595,28 @@ h2 {
   vertical-align: -3px;
 }
 .animal-notes {
-  display: block;
-  column-count: 2;
-  column-gap: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 52px 40px;
 }
-.animal-note {
+.animal-note { display: flex; flex-direction: column; align-items: flex-start; margin: 0; }
+.animal-note figure { align-self: stretch; }
+.animal-note .pate-link { margin-top: auto; padding-top: 14px; }
+.animal-note-invite { align-self: start; }
+.animal-head .animal-count:first-child { margin-top: 0; }
+.animal-more { margin-top: 10px; }
+.animal-more summary {
   display: inline-block;
-  width: 100%;
-  margin: 0 0 46px;
-  break-inside: avoid;
+  color: var(--pine);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
 }
+.animal-more summary::-webkit-details-marker { display: none; }
+.animal-more[open] summary { display: none; }
+.animal-more p { margin-top: 0; }
 .animal-note .animal-kind {
   display: block;
   margin-bottom: 10px;
@@ -990,9 +1004,11 @@ footer a { color: #fff; }
   .patenschaft-grid { grid-template-columns: 1fr; gap: 40px; }
   .pate-figure { position: static; max-width: 420px; }
   .story-grid,
-  .animal-layout,
+  .animal-head,
   .support-grid,
   .follow-grid { grid-template-columns: 1fr; gap: 44px; }
+  .animal-head { margin-bottom: 44px; }
+  .animal-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story-figure { position: static; }
   .story-figure img { height: 420px; }
   .family-top { display: block; }
@@ -1032,7 +1048,7 @@ footer a { color: #fff; }
   .family-item:last-child { padding: 24px 0; }
   .family-item + .family-item { border-left: 0; border-top: 1px solid var(--line); }
   .family-item:first-child { padding-top: 0; }
-  .animal-notes { column-count: 1; }
+  .animal-notes { grid-template-columns: 1fr; gap: 44px; }
   .story-figure img { height: 340px; }
   .bank-row { grid-template-columns: 1fr; gap: 3px; }
   .pate-row, .pate-row-plz { grid-template-columns: 1fr; gap: 0; }
