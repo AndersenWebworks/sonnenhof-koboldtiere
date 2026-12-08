@@ -1680,3 +1680,10 @@ footer a { color: #fff; }
 }
 .pate-chips a:hover { background: var(--sage); }
 @media (max-width: 900px) { .help-card.is-active::after { display: none; } }
+
+/* Vereinslogo Katzenstimme grenzenlos e.V. */
+.footer-verein { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.footer-verein img { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 50%; background: #fff; padding: 3px; }
+.footer-verein p { margin: 0; }
+.donation-verein { display: flex; align-items: center; gap: 14px; }
+.donation-verein img { width: 56px; height: 56px; flex: 0 0 56px; }
