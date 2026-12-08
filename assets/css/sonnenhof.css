@@ -71,7 +71,7 @@ button { font: inherit; }
   min-width: 0;
   text-decoration: none;
 }
-.brand-mark { width: 44px; height: 44px; flex: 0 0 44px; }
+.brand-mark { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; }
 .brand-name {
   display: grid;
   color: #fff;
@@ -280,7 +280,7 @@ h1 {
 .fact-medal-dog { background-position: -30px -112px; }
 .fact-medal-cat { background-position: -108px -112px; }
 .fact-medal-rabbit { background-position: -182px -103px; }
-.fact-medal-home { background-size: 76px 76px; background-position: center; }
+.fact-medal-home { background-color: #fff; background-image: url("../img/logo/katzenstimme-zeichen-256.png"); background-size: 76px 76px; background-position: center; }
 .fact-number {
   margin-top: 22px;
   color: var(--coral);
