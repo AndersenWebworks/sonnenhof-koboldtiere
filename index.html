@@ -662,6 +662,7 @@
               <label class="pate-choice"><input type="radio" name="art" value="Lebenshofpatenschaft" checked> <span><strong>Lebenshofpatenschaft</strong><small>Du unterstützt den ganzen Hof, deine Patenschaft kommt allen Tieren zugute.</small></span></label>
               <label class="pate-choice"><input type="radio" name="art" value="Tierpatenschaft"> <span><strong>Tierpatenschaft</strong><small>Du übernimmst die Patenschaft für ein bestimmtes Tier.</small></span></label>
               <div class="pate-field" id="pate-tier-field" hidden>
+                <figure class="pate-tier-foto" id="pate-tier-foto" hidden><span class="pate-tier-foto-rahmen"><img src="data:," alt="" width="1200" height="1600"></span><figcaption></figcaption></figure>
                 <label for="pate-tier">Name des Tiers</label>
                 <input id="pate-tier" name="tier" type="text" list="pate-tiere" autocomplete="off">
                 <datalist id="pate-tiere">
@@ -956,7 +957,28 @@
       const isTier = pateForm.elements.art.value === 'Tierpatenschaft';
       pateTierField.hidden = !isTier;
       pateTier.required = isTier;
+      updateTierFoto();
     }
+
+    // Gewähltes Tier: sein Foto aus der Tierkarte direkt bei der Auswahl zeigen
+    const tierFoto = document.querySelector('#pate-tier-foto');
+    function updateTierFoto() {
+      const name = pateTier.value.trim().toLowerCase();
+      const karte = [...document.querySelectorAll('.animal-note')].find((note) => note.querySelector('h4')?.textContent.trim().toLowerCase() === name);
+      const bild = karte && !pateTierField.hidden ? karte.querySelector('figure img') : null;
+      tierFoto.hidden = !bild;
+      if (!bild) return;
+      const img = tierFoto.querySelector('img');
+      img.srcset = bild.srcset;
+      img.sizes = '(max-width: 620px) calc(100vw - 60px), 420px';
+      img.src = bild.getAttribute('src');
+      img.alt = bild.alt;
+      const stil = getComputedStyle(bild);
+      img.style.objectPosition = stil.objectPosition;
+      img.style.transform = stil.transform === 'none' ? '' : stil.transform;
+      tierFoto.querySelector('figcaption').textContent = 'Deine Patenschaft für ' + karte.querySelector('h4').textContent.trim();
+    }
+    pateTier.addEventListener('input', updateTierFoto);
     pateForm.querySelectorAll('input[name="art"]').forEach((radio) => radio.addEventListener('change', updateTierField));
     updateTierField();
 

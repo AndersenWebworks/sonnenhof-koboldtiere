@@ -1738,3 +1738,9 @@ footer a { color: #fff; }
 @media (min-width: 901px) {
   .hero-inner { padding-top: 84px; }
 }
+
+/* Patenschaftsantrag: Foto des gewählten Tiers */
+.pate-tier-foto { margin: 4px 0 16px; }
+.pate-tier-foto-rahmen { display: block; overflow: hidden; border-radius: 6px; }
+.pate-tier-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pate-tier-foto figcaption { margin-top: 8px; color: var(--pine-dark); font-family: var(--serif); font-size: 18px; font-style: italic; }
