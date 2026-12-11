@@ -83,7 +83,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261211d">
+  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261211e">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -515,6 +515,14 @@
       </div>
     </section>
 
+    <section class="hof-jetzt" id="gerade" aria-labelledby="hof-jetzt-title" hidden>
+      <div class="wrap">
+        <div class="section-label">Gerade auf dem Hof</div>
+        <h2 id="hof-jetzt-title">Was gerade ansteht</h2>
+        <ul class="hof-jetzt-liste" id="hof-jetzt-liste"></ul>
+      </div>
+    </section>
+
     <section class="support" id="helfen" aria-labelledby="help-title">
       <div class="wrap">
         <div class="section-heading">
@@ -860,6 +868,41 @@
   </footer>
 
   <script>
+    // Gerade auf dem Hof: aktuelle Aktionen aus assets/data/gerade-auf-dem-hof.json, höchstens drei.
+    // Jeder Eintrag gilt bis einschließlich „bis“ und verschwindet danach von selbst; ohne Aktuelles bleibt der Kasten verborgen.
+    (function () {
+      var bereich = document.getElementById('gerade');
+      var liste = document.getElementById('hof-jetzt-liste');
+      if (!bereich || !liste || !window.fetch) return;
+      var jetzt = new Date();
+      var heute = jetzt.getFullYear() + '-' + String(jetzt.getMonth() + 1).padStart(2, '0') + '-' + String(jetzt.getDate()).padStart(2, '0');
+      fetch('assets/data/gerade-auf-dem-hof.json', { cache: 'no-cache' })
+        .then(function (antwort) { return antwort.ok ? antwort.json() : { eintraege: [] }; })
+        .then(function (daten) {
+          var aktuell = (daten.eintraege || []).filter(function (e) {
+            return e && e.text && /^https:\/\/www\.instagram\.com\//.test(e.link || '') && e.bis >= heute && (!e.ab || e.ab <= heute);
+          }).slice(0, 3);
+          if (!aktuell.length) return;
+          aktuell.forEach(function (e) {
+            var punkt = document.createElement('li');
+            var titel = document.createElement('h3');
+            titel.textContent = e.titel;
+            var text = document.createElement('p');
+            text.textContent = e.text;
+            var knopf = document.createElement('a');
+            knopf.className = 'hof-jetzt-link';
+            knopf.href = e.link;
+            knopf.target = '_blank';
+            knopf.rel = 'noopener noreferrer';
+            knopf.textContent = e.knopf || 'Zum Beitrag auf Instagram';
+            punkt.append(titel, text, knopf);
+            liste.appendChild(punkt);
+          });
+          bereich.hidden = false;
+        })
+        .catch(function () {});
+    })();
+
     // WDR-Film: Der Player lädt erst nach dem Klick, vorher geht keine Verbindung zum WDR.
     document.querySelectorAll('.press-video-player[data-embed]').forEach((player) => {
       player.querySelector('.press-video-start').addEventListener('click', () => {

@@ -1,0 +1,26 @@
+{
+  "hinweis": "Kasten „Gerade auf dem Hof“ auf der Startseite. Höchstens drei Einträge werden gezeigt, in dieser Reihenfolge. Jeder Eintrag gilt bis einschließlich „bis“ (JJJJ-MM-TT) und verschwindet danach von selbst; „ab“ ist optional. Nur Text und Link zum Instagram-Beitrag, keine Fotos. Gibt es nichts Aktuelles, bleibt der Kasten unsichtbar.",
+  "eintraege": [
+    {
+      "titel": "Sonntag, 13. Dezember: WeihNERDSmarkt",
+      "text": "Mit dem Verein haben wir einen Stand auf dem WeihNERDSmarkt in der Hermann-Neuberger-Halle in Völklingen, von 11 bis 18 Uhr. Bei uns kannst du gegen eine kleine Spende winterliche Mobiles basteln oder dir etwas von den Sachspenden mitnehmen.",
+      "link": "https://www.instagram.com/nextheroes/p/DgvNnnEuyL6/",
+      "quelle": "Beitrag von Next Heroes vom 10.12.2026; Datum und Uhrzeit von next-heroes.de/weihnerdsmarkt",
+      "bis": "2026-12-13"
+    },
+    {
+      "titel": "Lemons Ellbogen",
+      "text": "Lemon hat eine Ellbogendysplasie. Für ein CT ihrer Ellbogen musste sie in Narkose. Wenn du sie dabei unterstützen magst, stehen Spendenkonto und PayPal im Beitrag.",
+      "link": "https://www.instagram.com/sonnenhof_der_koboldtiere/p/Dgnks9_sstV/",
+      "quelle": "Laras Beitrag vom 06.12.2026",
+      "bis": "2026-12-31"
+    },
+    {
+      "titel": "Koboldhoodies für den Winter",
+      "text": "Der New World Guardians Store hat Hoodies und Sweater mit Lemon, Hunter und Murron gestaltet. Von jedem Einkauf gehen 20 Prozent als Spende an uns.",
+      "link": "https://www.instagram.com/sonnenhof_der_koboldtiere/reel/DgkFvf6sXy9/",
+      "quelle": "Laras Beitrag vom 05.12.2026 (als Werbeanzeige gekennzeichnet)",
+      "bis": "2026-12-31"
+    }
+  ]
+}
