@@ -1751,3 +1751,109 @@ footer a { color: #fff; }
 .pate-tier-foto-rahmen { display: block; overflow: hidden; border-radius: 6px; }
 .pate-tier-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .pate-tier-foto figcaption { margin-top: 8px; color: var(--pine-dark); font-family: var(--serif); font-size: 18px; font-style: italic; }
+
+/* Ruhe statt Effekt (11.12.2026): ein Waldgrün, flache Flächen, keine Verläufe und Symbolkreise.
+   Orange nur noch für die Monatskosten, Sonnengelb nur für den wichtigsten Knopf. */
+:root {
+  --pine: #2a5e48;
+  --pine-dark: #1e4a39;
+  --moss: #2c6148;
+  --mint: #edf0e4;
+}
+.hero,
+.insta,
+.support,
+.press-video,
+.press-feature { background: var(--pine-dark); }
+.patenschaft { background: var(--moss); }
+.follow { background: var(--cream); }
+.press-feature { box-shadow: none; }
+
+.eyebrow,
+.section-label { color: var(--leaf-text); }
+.hero .eyebrow,
+.insta .section-label { color: var(--sage); }
+
+/* Zahlen oben: schlichte Spalten statt bunter Kacheln */
+.fact-medal { display: none; }
+.quick-fact { padding: 22px 20px 20px; border-radius: 4px; box-shadow: none; }
+.fact-number,
+.quick-fact:nth-child(2) .fact-number,
+.quick-fact:nth-child(3) .fact-number { margin-top: 0; color: var(--pine-dark); }
+.quick-fact-home { background: var(--pine-dark); border-color: var(--pine-dark); }
+.quick-fact-home .fact-number { color: #fff; }
+.proof-item:nth-child(n) { border-top-color: var(--leaf); }
+
+/* Instagram in den Farben der Seite statt im Instagram-Regenbogen */
+.insta-cta,
+.follow-button { color: var(--pine-dark); background: var(--paper); box-shadow: none; }
+.follow-button { color: #fff; background: var(--pine-dark); }
+.insta-cta:hover { transform: none; box-shadow: none; background: #fff; }
+.ig-avatar { background: var(--pine); }
+.ig-follow,
+.ig-follow:hover { background: var(--pine-dark); }
+.follow-card { border-radius: 6px; box-shadow: 0 1px 2px rgba(18,59,45,.08); border: 1px solid var(--line); }
+.follow-card:hover { transform: none; box-shadow: 0 1px 2px rgba(18,59,45,.08); border-color: var(--leaf); }
+.closing { border-top: 0; border-left: 4px solid var(--leaf); border-radius: 4px; box-shadow: none; }
+
+/* Unterstützen: vier Wege als ruhige Liste, die gewählte Zeile mit gelber Kante */
+.help-icon { display: none; }
+.help-card { grid-template-columns: 1fr; padding: 20px 22px; border-radius: 4px; }
+.help-card:hover { transform: none; }
+.help-card.is-active { background: rgba(255,255,255,.1); box-shadow: inset 4px 0 0 var(--honey); border-color: rgba(255,255,255,.22); }
+.help-card.is-active::after { display: none; }
+.support-tag { padding: 0; color: var(--honey); background: none; border-radius: 0; font-size: 13px; letter-spacing: .02em; }
+.donation-box { border-radius: 4px; }
+.donation-box::before { display: none; }
+.costs-head .intro strong { background: none; }
+@media (max-width: 620px) {
+  .help-card { grid-template-columns: 1fr; }
+}
+
+/* Logo als Aufkleber: dicker weißer Rand, leicht schief, Schatten wie Papier auf Papier */
+.brand-logo .brand-badge {
+  padding: 7px;
+  transform: rotate(-7deg);
+  box-shadow: 0 0 0 1px rgba(30,74,57,.12), 3px 4px 0 rgba(30,74,57,.28), 0 12px 20px rgba(15,48,38,.22);
+  animation: aufkleben .55s cubic-bezier(.2,.9,.3,1.25) .15s both;
+}
+.site-header.is-scrolled .brand-badge { transform: rotate(0); }
+@keyframes aufkleben {
+  from { opacity: 0; transform: rotate(-18deg) scale(1.35); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: rotate(-7deg) scale(1); }
+}
+@media (max-width: 620px) {
+  .brand-logo .brand-badge { padding: 5px; }
+}
+
+/* Tierfotos legen sich ins Album, sobald man zu ihnen kommt */
+.album-bereit .animal-note figure {
+  opacity: 0;
+  transform: translateY(18px) rotate(-5deg);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.3,1.15);
+}
+.album-bereit .animal-note:nth-child(even) figure { transform: translateY(18px) rotate(5deg); }
+.album-bereit .animal-note figure.ist-da { opacity: 1; transform: rotate(-1.2deg); }
+.album-bereit .animal-note:nth-child(even) figure.ist-da { transform: rotate(1deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo .brand-badge { animation: none; }
+  .album-bereit .animal-note figure,
+  .album-bereit .animal-note:nth-child(even) figure { opacity: 1; transform: none; transition: none; }
+}
+/* Aufkleber kräftiger: größer, harte Schattenkante wie ein echter Sticker */
+.brand-logo { width: 140px; }
+.brand-logo .brand-badge {
+  top: -8px;
+  width: 140px;
+  height: 140px;
+  padding: 8px;
+  box-shadow: 0 0 0 1.5px rgba(30,74,57,.22), 5px 7px 0 rgba(10,30,22,.32), 0 16px 26px rgba(10,30,22,.24);
+}
+@media (max-width: 620px) {
+  .brand-logo { width: 88px; }
+  .brand-logo .brand-badge { top: -5px; width: 88px; height: 88px; padding: 5px; box-shadow: 0 0 0 1px rgba(30,74,57,.22), 3px 5px 0 rgba(10,30,22,.32), 0 10px 18px rgba(10,30,22,.22); }
+}
+.site-header.is-scrolled .brand-logo { width: 44px; }
+@media (max-width: 620px) { .site-header.is-scrolled .brand-logo { width: 40px; } }
