@@ -92,6 +92,9 @@
     <span class="sticky-help-dot" aria-hidden="true"></span>
     Jetzt helfen
   </a>
+  <a class="to-top" id="to-top" href="#start" aria-label="Nach oben" aria-hidden="true" tabindex="-1">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5 5 12M12 5l7 7M12 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -1005,11 +1008,15 @@
 
     // Hilfe-Knopf erst nach dem Einstieg einblenden
     const sticky = document.querySelector('#sticky-help');
+    const toTop = document.querySelector('#to-top');
     const heroSection = document.querySelector('.hero');
     function updateSticky() {
       const belowHero = heroSection.getBoundingClientRect().bottom < 80;
       sticky.classList.toggle('is-visible', belowHero);
       sticky.setAttribute('aria-hidden', belowHero ? 'false' : 'true');
+      toTop.classList.toggle('is-visible', belowHero);
+      toTop.setAttribute('aria-hidden', belowHero ? 'false' : 'true');
+      toTop.tabIndex = belowHero ? 0 : -1;
     }
     window.addEventListener('scroll', updateSticky, { passive: true });
     window.addEventListener('resize', updateSticky);

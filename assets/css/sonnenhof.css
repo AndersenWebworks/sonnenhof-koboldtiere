@@ -1708,3 +1708,33 @@ footer a { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .brand-logo, .brand-logo img { transition: none; }
 }
+
+/* Nach-oben-Knopf über dem Hilfe-Knopf */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 74px;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: #fff;
+  background: var(--pine-dark);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(18, 59, 45, .3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.to-top svg { width: 22px; height: 22px; }
+.to-top.is-visible { opacity: 1; pointer-events: auto; }
+.to-top:hover { background: var(--pine); }
+@media (max-width: 900px) {
+  .to-top { right: 12px; bottom: 62px; width: 42px; height: 42px; }
+}
+
+/* Platz für die Logo-Plakette über dem Einstiegstext */
+@media (min-width: 901px) {
+  .hero-inner { padding-top: 84px; }
+}
