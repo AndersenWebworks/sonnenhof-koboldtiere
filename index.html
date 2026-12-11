@@ -83,7 +83,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261211">
+  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261211b">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -663,23 +663,23 @@
               <label class="pate-choice"><input type="radio" name="art" value="Tierpatenschaft"> <span><strong>Tierpatenschaft</strong><small>Du übernimmst die Patenschaft für ein bestimmtes Tier.</small></span></label>
               <div class="pate-field" id="pate-tier-field" hidden>
                 <figure class="pate-tier-foto" id="pate-tier-foto" hidden><span class="pate-tier-foto-rahmen"><img src="data:," alt="" width="1200" height="1600"></span><figcaption></figcaption></figure>
-                <label for="pate-tier">Name des Tiers</label>
-                <input id="pate-tier" name="tier" type="text" list="pate-tiere" autocomplete="off">
-                <datalist id="pate-tiere">
-                  <option value="Njuvra"></option>
-                  <option value="Murron"></option>
-                  <option value="Klein My"></option>
-                  <option value="Little Bee"></option>
-                  <option value="Pavel"></option>
-                  <option value="Hunter"></option>
-                  <option value="Mumin"></option>
-                  <option value="Fiedel Fröhlich"></option>
-                  <option value="Elif"></option>
-                  <option value="Snow"></option>
-                  <option value="Jonny Blue"></option>
-                  <option value="Bigwig"></option>
-                  <option value="Matilda"></option>
-                </datalist>
+                <label for="pate-tier">Dein Patentier</label>
+                <select id="pate-tier" name="tier">
+                  <option value="">Bitte ein Tier auswählen</option>
+                  <option value="Njuvra">Njuvra</option>
+                  <option value="Murron">Murron</option>
+                  <option value="Klein My">Klein My</option>
+                  <option value="Little Bee">Little Bee</option>
+                  <option value="Pavel">Pavel</option>
+                  <option value="Hunter">Hunter</option>
+                  <option value="Mumin">Mumin</option>
+                  <option value="Fiedel Fröhlich">Fiedel Fröhlich</option>
+                  <option value="Elif">Elif</option>
+                  <option value="Snow">Snow</option>
+                  <option value="Jonny Blue">Jonny Blue</option>
+                  <option value="Bigwig">Bigwig</option>
+                  <option value="Matilda">Matilda</option>
+                </select>
               </div>
             </fieldset>
 
@@ -978,7 +978,7 @@
       img.style.transform = stil.transform === 'none' ? '' : stil.transform;
       tierFoto.querySelector('figcaption').textContent = 'Deine Patenschaft für ' + karte.querySelector('h4').textContent.trim();
     }
-    pateTier.addEventListener('input', updateTierFoto);
+    pateTier.addEventListener('change', updateTierFoto);
     pateForm.querySelectorAll('input[name="art"]').forEach((radio) => radio.addEventListener('change', updateTierField));
     updateTierField();
 
