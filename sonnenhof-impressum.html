@@ -24,10 +24,10 @@
   <meta name="twitter:image" content="https://sonnenhof-der-koboldtiere.de/assets/img/sonnenhof/sonnenhof-vorschau.jpg">
   <meta name="twitter:image:alt" content="Lara Sohn mit einigen Hunden vom Sonnenhof im Schnee, drei davon im Rollstuhl.">
   <meta name="theme-color" content="#0f5740">
-  <link rel="icon" href="favicon.ico?v=20261208" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="favicon.svg?v=20261208" type="image/svg+xml">
-  <link rel="icon" href="icon-192.png?v=20261208" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261208">
+  <link rel="icon" href="favicon.ico?v=20261211" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg?v=20261211" type="image/svg+xml">
+  <link rel="icon" href="icon-192.png?v=20261211" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="assets/css/sonnenhof.css">
 </head>
@@ -37,7 +37,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Sonnenhof der Koboldtiere, Startseite">
-        <img class="brand-mark" src="assets/img/logo/katzenstimme-zeichen-256.png" alt="" width="44" height="44">
+        <span class="brand-logo"><img class="brand-badge" src="assets/img/logo/katzenstimme-logo-256.png" alt="" width="124" height="124"><img class="brand-mark" src="assets/img/logo/murron-gesicht-256.png" alt="" width="44" height="44"></span>
         <span class="brand-name">Sonnenhof der Koboldtiere<small>Lebenshof in Heusweiler</small></span>
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="hauptnavigation">Menü</button>
@@ -100,7 +100,7 @@
         </div>
         <p>Lebenshof in Heusweiler für 10 Katzen, 6 Hunde und 7 Kaninchen. Besuche und Sachspenden nur nach Absprache.</p>
         <div class="footer-verein">
-          <img src="assets/img/logo/katzenstimme-logo-192.png" alt="Logo von Katzenstimme grenzenlos e.V.: eine Katze im Rollwagen" width="64" height="64" loading="lazy">
+          <img src="assets/img/logo/murron-gesicht-256.png" alt="Murron, die Katze aus dem Logo von Katzenstimme grenzenlos e.V." width="64" height="64" loading="lazy">
           <p>Getragen von <strong>Katzenstimme grenzenlos e.V.</strong><br>Matzenbergstraße 28, 66265 Heusweiler</p>
         </div>
       </div>
@@ -146,6 +146,16 @@
       const isOpen = navigation.classList.toggle('is-open');
       menuButton.setAttribute('aria-expanded', String(isOpen));
     });
+
+    // Kopfzeile: oben das ganze Vereinslogo, nach dem Scrollen nur Murrons Gesicht
+    const siteHeader = document.querySelector('.site-header');
+    const updateHeader = () => {
+      const menuOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 40 || menuOpen);
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    menuButton.addEventListener('click', updateHeader);
+    updateHeader();
   </script>
 </body>
 </html>
