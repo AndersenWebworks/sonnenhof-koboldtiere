@@ -83,7 +83,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261211c">
+  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261211d">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -302,10 +302,16 @@
             <cite>Lara Sohn</cite>
           </blockquote>
         </div>
+        <div class="story-album">
+        <figure class="story-figure story-figure-njuvra">
+          <img src="assets/img/sonnenhof/njuvra-portraet-640w.jpg" width="640" height="853" alt="Njuvra, ein weiß-schwarz gezeichneter Kater." loading="lazy">
+          <figcaption>Njuvra · seit Oktober 2015 bei mir</figcaption>
+        </figure>
         <figure class="story-figure">
           <img src="assets/img/sonnenhof/elenareckel-lara-mit-katze.jpg" srcset="assets/img/sonnenhof/elenareckel-lara-mit-katze-640w.jpg 640w, assets/img/sonnenhof/elenareckel-lara-mit-katze.jpg 1068w" sizes="(max-width: 900px) calc(100vw - 44px), 470px" width="1068" height="1600" alt="Lara Sohn hält Murron, eine schwarz-weiße Katze, im Arm." loading="lazy">
           <figcaption>Murron und ich · Foto: Elena Reckel</figcaption>
         </figure>
+        </div>
       </div>
     </section>
 
@@ -492,7 +498,11 @@
             <div class="section-label">Was ein Monat kostet</div>
             <h2 id="costs-title"><span class="costs-figure">10.000&nbsp;€</span> <span class="costs-caption">für Futter und Tierarzt, jeden Monat.</span></h2>
           </div>
-          <p class="intro">So viel wendet der Verein für alle Tiere zusammen auf, das sind <strong>rund 330&nbsp;Euro an jedem einzelnen Tag</strong>. Was über Patenschaften fest zugesagt ist, kann ich einplanen. Alles andere muss ich jeden Monat neu zusammenbekommen.</p>
+          <div class="costs-side">
+            <p class="intro">So viel wendet der Verein für alle Tiere zusammen auf, das sind <strong>rund 330&nbsp;Euro an jedem einzelnen Tag</strong>. Was über Patenschaften fest zugesagt ist, kann ich einplanen. Alles andere muss ich jeden Monat neu zusammenbekommen.</p>
+            <p class="costs-goal">Wenn tausend Menschen jeden Monat 10&nbsp;Euro geben, ist für meine Tiere ein ganzer Monat gedeckt.</p>
+            <a class="pate-link" href="#patenschaft">Patenschaft übernehmen</a>
+          </div>
         </div>
 
         <h3 class="costs-sub">Dafür werden Spenden eingesetzt</h3>
@@ -554,6 +564,7 @@
             <span class="donation-kicker">Monatlich helfen</span>
             <h3>Patenschaft übernehmen</h3>
             <p>Du entscheidest, ob deine Patenschaft dem ganzen Hof gilt oder einem bestimmten Tier, und bestimmst den Betrag selbst, ab 5&nbsp;Euro im Monat. Anpassen oder beenden kannst du sie jederzeit.</p>
+            <p class="absetzbar">Dein Patenschaftsbeitrag ist steuerlich absetzbar.</p>
             <p class="panel-sub">Für ein bestimmtes Tier:</p>
             <div class="pate-chips">
               <a href="#patenschaft" data-pate="Njuvra">Njuvra</a>
@@ -601,6 +612,7 @@
             <div class="donation-actions">
               <a class="button button-primary" id="paypal-link" href="https://www.paypal.me/katzenstimme/25" target="_blank" rel="noopener noreferrer">Mit PayPal spenden</a>
             </div>
+            <p class="absetzbar">Deine Spende ist steuerlich absetzbar.</p>
 
             <p class="bank-intro">Oder per Überweisung:</p>
             <dl class="bank-details">
@@ -718,6 +730,7 @@
                 <li>Du bekommst eine Patenschaftsurkunde.</li>
                 <li>Deinen Beitrag kannst du jederzeit anpassen oder kündigen.</li>
               </ol>
+              <p class="absetzbar">Dein Patenschaftsbeitrag ist steuerlich absetzbar.</p>
             </div>
           </div>
         </div>
@@ -874,7 +887,7 @@
       const album = new IntersectionObserver((eintraege) => {
         eintraege.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ist-da'); album.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -12% 0px' });
-      document.querySelectorAll('.animal-note figure').forEach((f) => album.observe(f));
+      document.querySelectorAll('.animal-note figure, .story-figure').forEach((f) => album.observe(f));
     }
 
     // Kopfzeile: oben das ganze Vereinslogo, nach dem Scrollen nur Murrons Gesicht
@@ -1041,10 +1054,16 @@
     const sticky = document.querySelector('#sticky-help');
     const toTop = document.querySelector('#to-top');
     const heroSection = document.querySelector('.hero');
+    const helpZones = ['#helfen', '#patenschaft', 'footer'].map((sel) => document.querySelector(sel)).filter(Boolean);
     function updateSticky() {
       const belowHero = heroSection.getBoundingClientRect().bottom < 80;
-      sticky.classList.toggle('is-visible', belowHero);
-      sticky.setAttribute('aria-hidden', belowHero ? 'false' : 'true');
+      const helpInView = helpZones.some((zone) => {
+        const r = zone.getBoundingClientRect();
+        return r.top < window.innerHeight - 40 && r.bottom > 80;
+      });
+      const showHelp = belowHero && !helpInView;
+      sticky.classList.toggle('is-visible', showHelp);
+      sticky.setAttribute('aria-hidden', showHelp ? 'false' : 'true');
       toTop.classList.toggle('is-visible', belowHero);
       toTop.setAttribute('aria-hidden', belowHero ? 'false' : 'true');
       toTop.tabIndex = belowHero ? 0 : -1;

@@ -1857,3 +1857,204 @@ footer a { color: #fff; }
 }
 .site-header.is-scrolled .brand-logo { width: 44px; }
 @media (max-width: 620px) { .site-header.is-scrolled .brand-logo { width: 40px; } }
+
+/* Feinschliff (11.12.2026): Orange bleibt den Monatskosten vorbehalten, keine Großbuchstaben-Kennzeilen,
+   keine nachgebauten Fremd-Oberflächen. Die Tiere tragen die Seite, nicht die Bausteine. */
+
+/* Grün statt Orange für alles, was nicht die Monatskosten ist */
+.pate-link { color: var(--pine); border-bottom-color: rgba(42,94,72,.35); }
+.pate-link:hover { border-bottom-color: var(--pine); }
+.press-play { background: var(--moss); box-shadow: 0 0 0 5px rgba(44,97,72,.12); }
+.press-quote { border-left-color: var(--fern); }
+.story-quote,
+.animal-count { border-left-color: var(--leaf); }
+.animal-count strong { color: var(--pine-dark); }
+.faq-list summary::after { color: var(--leaf-text); }
+.costs-list dt { color: var(--pine); }
+.pate-fieldset legend { color: var(--leaf-text); }
+.donation-box::before { background: var(--honey); }
+
+/* Kennzeilen wie handschriftliche Albumnotizen statt Großbuchstaben-Etiketten */
+.press-kicker,
+.press-more li span,
+.donation-kicker {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.press-kicker { color: var(--sage); }
+.press-card .press-kicker,
+.press-more li span,
+.donation-kicker { color: var(--leaf-text); }
+
+/* Medien als ruhige Zeile in einer Schrift, keine nachgestellten Senderlogos */
+.press-logos { gap: 10px 34px; }
+.press-logos li,
+.pl-wdr, .pl-zeit, .pl-ard, .pl-sr, .pl-dpa, .pl-tvm {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+/* Tierkarten: Foto, Name, dann die kleine Notiz darunter wie im Album */
+.animal-note figure { order: 1; }
+.animal-note h4 { order: 2; }
+.animal-note .animal-kind {
+  order: 3;
+  margin: 3px 0 0;
+  color: var(--leaf-text);
+  font-size: 16px;
+}
+.animal-note > p,
+.animal-note > details { order: 4; }
+.animal-note .pate-link { order: 5; }
+
+/* Ein Tier allein in der letzten Reihe bekommt die ganze Breite */
+@media (min-width: 901px) {
+  .animal-notes > .animal-note:last-child:nth-child(3n+1):not(.animal-note-invite) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 40px;
+    align-items: start;
+    justify-items: start;
+  }
+  .animal-notes > .animal-note:last-child:nth-child(3n+1):not(.animal-note-invite) figure { grid-column: 1; grid-row: 1 / span 5; margin: 0; justify-self: stretch; }
+  .animal-notes > .animal-note:last-child:nth-child(3n+1):not(.animal-note-invite) > :not(figure) { grid-column: 2; max-width: 36em; }
+  .animal-notes > .animal-note:last-child:nth-child(3n+1):not(.animal-note-invite) h4 { margin-top: 10px; }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+  .animal-notes > .animal-note:last-child:nth-child(2n+1):not(.animal-note-invite) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+    justify-items: start;
+  }
+  .animal-notes > .animal-note:last-child:nth-child(2n+1):not(.animal-note-invite) figure { grid-column: 1; grid-row: 1 / span 5; margin: 0; justify-self: stretch; }
+  .animal-notes > .animal-note:last-child:nth-child(2n+1):not(.animal-note-invite) > :not(figure) { grid-column: 2; }
+}
+
+/* „Dein Patentier ist nicht dabei?“ als Schluss der Tierseite, kein Werbekasten */
+.animal-note-invite {
+  max-width: 760px;
+  padding: 30px 0 0;
+  background: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.animal-note-invite .animal-kind { order: 0; margin: 0 0 6px; }
+
+/* Instagram: eigener Rahmen der Seite statt nachgebauter App-Ansicht */
+.ig-card {
+  color: #eef4ea;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.ig-bar,
+.ig-follow { display: none; }
+.ig-profile { padding-top: 24px; color: #fff; }
+.ig-avatar { padding: 0; background: none; }
+.ig-avatar img { border-color: var(--paper); }
+.ig-id span { color: #cfe0cb; }
+.ig-highlights { border-top-color: rgba(255,255,255,.16); }
+.ig-highlights h3 { color: #fff; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+.ig-highlights > p { color: #cfe0cb; }
+.ig-list a { color: #eef4ea; }
+.ig-ring { border: 0; background: var(--paper); }
+.ig-ring-more { color: var(--pine-dark); }
+.ig-latest,
+.ig-latest:hover {
+  display: inline-block;
+  margin: 16px 22px 22px;
+  padding: 0;
+  color: #fff;
+  background: none;
+  border-bottom: 1px solid rgba(255,255,255,.45);
+  border-radius: 0;
+}
+.ig-latest:hover { border-bottom-color: #fff; }
+.ig-latest span[aria-hidden="true"] { display: none; }
+
+/* Unterstützen: vier Wege als Liste mit Linien statt gestapelter Kästen */
+.help-cards { gap: 0; }
+.help-card,
+.help-card.is-active {
+  padding: 18px 20px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,.16);
+  border-radius: 0;
+}
+.help-card:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
+.help-card.is-active { background: rgba(255,255,255,.07); box-shadow: inset 3px 0 0 var(--honey); }
+.help-card:hover { background: rgba(255,255,255,.05); }
+
+/* Geschichte: Njuvra und Murron als zwei Fotos im Album, wie die Geschichte sie erzählt */
+.story-album { display: grid; gap: 40px; margin-top: 12px; }
+.story-figure { position: static; margin: 0; }
+.story-figure-njuvra { width: 72%; transform: rotate(-2.5deg); }
+.story-figure-njuvra img { height: 300px; object-position: center 18%; }
+.album-bereit .story-figure {
+  opacity: 0;
+  transform: translateY(18px) rotate(6deg);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.3,1.15);
+}
+.album-bereit .story-figure-njuvra { transform: translateY(18px) rotate(-7deg); }
+.album-bereit .story-figure.ist-da { opacity: 1; transform: rotate(1.3deg); }
+.album-bereit .story-figure-njuvra.ist-da { transform: rotate(-2.5deg); }
+@media (max-width: 900px) {
+  .story-album { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .story-figure-njuvra { width: auto; }
+  .story-figure { padding: 8px 8px 0; }
+  .story-figure img,
+  .story-figure-njuvra img { height: 260px; }
+  .story-figure figcaption { padding: 8px 2px 10px; font-size: 13px; line-height: 1.35; }
+}
+@media (max-width: 620px) {
+  .story-figure img,
+  .story-figure-njuvra img { height: 220px; }
+}
+
+/* Monatskosten: die große Summe als gemeinsames Ziel */
+.costs-side .intro { margin: 0; }
+.costs-goal {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--pine-dark);
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.4;
+}
+.costs-side .pate-link { margin-top: 10px; }
+
+/* Steuerlich absetzbar: kurz und sichtbar beim Spenden und bei der Patenschaft */
+.absetzbar,
+.help-panel > p.absetzbar { margin: 12px 0 0; color: var(--pine); font-size: 15px; font-weight: 600; }
+.pate-steps .absetzbar { margin-top: 16px; color: #fff; }
+
+/* Hilfe-Knöpfe am Handy in einer Reihe ganz unten, damit sie weniger Text verdecken */
+@media (max-width: 620px) {
+  .sticky-help { right: 62px; bottom: 12px; padding: 9px 14px; font-size: 14px; }
+  .to-top { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+}
+footer { padding-bottom: 84px; }
+
+/* Unterseiten: Platz für den Aufkleber über der Überschrift */
+@media (min-width: 901px) {
+  .page-hero { padding-top: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-bereit .story-figure { opacity: 1; transition: none; transform: rotate(1.3deg); }
+  .album-bereit .story-figure-njuvra { transform: rotate(-2.5deg); }
+}
