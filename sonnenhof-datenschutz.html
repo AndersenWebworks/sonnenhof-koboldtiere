@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261211">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261211e">
+  <script defer src="https://stats.jan-erik-andersen.de/zaehler.js" data-endpunkt="https://stats.jan-erik-andersen.de/zaehler.php"></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -62,7 +63,7 @@
     </section>
     <div class="wrap page-body">
       <div class="page-content">
-        <p>Diese Website verzichtet auf Tracking, Cookies und externe Schriften. Hier steht, welche Daten beim Besuch der Seite, bei Spenden und bei einem Patenschaftsantrag anfallen.</p>
+        <p>Diese Website verzichtet auf Tracking, Cookies und externe Schriften. Gezählt wird nur, wie oft sie aufgerufen wird, ohne Cookies und ohne dich wiederzuerkennen. Hier steht, welche Daten beim Besuch der Seite, bei Spenden und bei einem Patenschaftsantrag anfallen.</p>
 
         <h2>1. Verantwortlicher</h2>
         <p>
@@ -84,27 +85,34 @@
           <li><strong>Banküberweisung:</strong> Wenn du auf das Vereinskonto spendest, verarbeitet deine Bank die üblichen Zahlungsdaten. Der Verein sieht auf dem Kontoauszug Name, IBAN, Betrag und Verwendungszweck.</li>
         </ul>
         <p id="videos"><strong>Film des WDR (Westdeutscher Rundfunk, Appellhofplatz 1, 50667 Köln):</strong> In der Pressesektion der Startseite kannst du den Film „Lebenshof für Tiere mit Handicap“ direkt abspielen. Der Player des WDR lädt erst, wenn du auf „Film abspielen“ klickst; vorher besteht keine Verbindung zum WDR. Nach dem Klick erhält der WDR die technischen Verbindungsdaten deines Geräts (unter anderem die IP-Adresse), und es gelten die <a href="https://www1.wdr.de/hilfe/datenschutz102.html" target="_blank" rel="noopener noreferrer">Datenschutzhinweise des WDR</a>. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO, §&nbsp;25 Abs.&nbsp;1 TDDDG).</p>
-        <p>Darüber hinaus binden wir keine Schriftarten, Tracker, Analyse-Tools, Werbenetzwerke, Chat-Dienste oder Videos ein.</p>
+        <p>Darüber hinaus binden wir keine Schriftarten, Tracker, Werbenetzwerke, Chat-Dienste oder Videos ein. Wie wir Aufrufe zählen, steht im nächsten Abschnitt.</p>
 
-        <h2>4. Cookies</h2>
+        <h2 id="besucherzaehlung">4. Besucherzählung ohne Cookies</h2>
+        <p>Wir zählen, wie oft diese Website und ihre einzelnen Seiten aufgerufen werden. Dafür nutzen wir den Webworks-Zähler. Ihn betreibt Andersen Webworks (Jan-Erik Andersen) für uns auf einem Server in Deutschland; Dienste Dritter sind nicht eingebunden.</p>
+        <p><strong>Was in deinem Browser passiert:</strong> Der Zähler speichert nichts auf deinem Gerät und liest nichts davon aus: keine Cookies, kein Local Storage, kein Session Storage, keine Geräte-Fingerabdrücke. Beim Aufruf einer Seite schickt ein kleines Skript nur den Pfad der Seite, den Namen der Website, von der du kommst (nur den Domainnamen, nicht die ganze Adresse), und gegebenenfalls die Kampagnenangaben <code>utm_source</code>, <code>utm_medium</code> und <code>utm_campaign</code> aus der Adresse. Ob du ein Smartphone, Tablet oder einen Computer nutzt, erkennt der Server an der Browserkennung (User-Agent), die dein Browser ohnehin mitschickt. Klicks auf Telefon-, E-Mail- und externe Links werden als Ereignis gezählt, ohne Telefonnummer, E-Mail-Adresse oder Zieladresse (bei externen Links nur der Domainname).</p>
+        <p><strong>Was auf dem Server passiert:</strong> Damit jemand, der am selben Tag mehrere Seiten ansieht, nur einmal als Besucher zählt, bildet der Server aus deiner IP-Adresse und deinem User-Agent zusammen mit einem Zufallswert eine nicht umkehrbare Zeichenfolge (Hash). Der Zufallswert wird jeden Tag neu erzeugt; mit dem ersten Aufruf eines neuen Tages werden er und alle Hashes des Vortags gelöscht, danach ist keine Zuordnung zu einer Person mehr möglich. IP-Adresse und User-Agent selbst werden nicht gespeichert. Dauerhaft bleiben nur Tagessummen, etwa „Seite X wurde am 1. Dezember 17-mal aufgerufen“. Einzelne Besuche werden nicht aufgezeichnet, Suchmaschinen-Roboter und andere automatische Abrufe nicht gezählt.</p>
+        <p><strong>Rechtsgrundlage:</strong> Die Verarbeitung von IP-Adresse und User-Agent als Tages-Hash beruht auf unserem berechtigten Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO), zu verstehen, wie viele Menschen den Hof über diese Website kennenlernen. Weil nichts auf deinem Gerät gespeichert oder davon ausgelesen wird, ist keine Einwilligung nach §&nbsp;25 TDDDG nötig.</p>
+        <p><strong>Widerspruch:</strong> Du kannst der Verarbeitung jederzeit mit Wirkung für die Zukunft widersprechen (Art.&nbsp;21 DSGVO), eine E-Mail an die oben genannte Adresse genügt. Weil der Hash nach Mitternacht gelöscht wird und Tagessummen keiner Person zugeordnet werden können, liegen darüber hinaus keine Daten über dich vor, die wir herausgeben oder löschen könnten.</p>
+
+        <h2>5. Cookies</h2>
         <p>Diese Website verwendet keine eigenen Cookies und keine Tracking-Cookies.</p>
 
-        <h2 id="patenschaft">5. Spenden und Patenschaften</h2>
+        <h2 id="patenschaft">6. Spenden und Patenschaften</h2>
         <p>Bei einer Spende verarbeiten wir nur die Daten, die für ihre Abwicklung nötig sind: Name, Bankverbindung, Betrag und, wenn du sie uns mitteilst, deine Anschrift.</p>
         <p><strong>Patenschaftsantrag:</strong> Auf dieser Website kannst du einen Patenschaftsantrag ausfüllen. Dabei gibst du Vorname, Nachname, E-Mail-Adresse, Straße und Hausnummer, Postleitzahl, Stadt, Mobilnummer, die gewünschte Patenschaft (Lebenshof- oder Tierpatenschaft, gegebenenfalls den Namen des Tiers) und deinen monatlichen Beitrag an. Bankdaten fragt das Formular nicht ab.</p>
         <p>Das Formular sendet nichts selbst ab und speichert nichts auf dieser Website. Mit dem Klick auf „Patenschaft beantragen“ wird in deinem E-Mail-Programm eine Nachricht an katzenstimme_grenzenlos@gmx.de vorbereitet, die deine Angaben enthält. Erst wenn du diese Nachricht abschickst, übermittelst du deine Daten. Die Nachricht läuft über deinen E-Mail-Anbieter und den E-Mail-Anbieter des Vereins (GMX). Wir verwenden die Angaben ausschließlich, um deine Patenschaft mit dir zu besprechen und abzuwickeln. Eine Patenschaftsurkunde enthält deinen Namen und dein Patentier.</p>
         <p>Die Einwilligung, dass deine Daten maschinell verarbeitet und an Erfüllungsgehilfen des Vereins (z.&nbsp;B. Post, E-Mail-Anbieter, Bank) weitergegeben werden, erteilst du durch das Setzen des Häkchens im Formular. Eine Weitergabe an unbeteiligte Dritte erfolgt nicht. Du kannst die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, eine E-Mail an die oben genannte Adresse genügt.</p>
         <p>Rechtsgrundlage: Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO (Einwilligung) und Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Vertrag beziehungsweise vorvertragliche Maßnahmen) sowie Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c DSGVO (gesetzliche Aufbewahrungspflichten).</p>
 
-        <h2>6. Speicherdauer</h2>
+        <h2>7. Speicherdauer</h2>
         <p>Personenbezogene Daten aus Spenden und Patenschaftsanträgen werden so lange gespeichert, wie dies für die Abwicklung und die gesetzlichen Aufbewahrungspflichten (10 Jahre nach § 147 AO) erforderlich ist.</p>
 
-        <h2>7. Deine Rechte</h2>
+        <h2>8. Deine Rechte</h2>
         <p>Du hast das Recht auf Auskunft (Art.&nbsp;15 DSGVO), Berichtigung (Art.&nbsp;16 DSGVO), Löschung (Art.&nbsp;17 DSGVO), Einschränkung der Verarbeitung (Art.&nbsp;18 DSGVO), Datenübertragbarkeit (Art.&nbsp;20 DSGVO) sowie Widerspruch (Art.&nbsp;21 DSGVO). Schreib dafür einfach an die oben genannte E-Mail-Adresse.</p>
         <p>Außerdem kannst du dich nach Art.&nbsp;77 DSGVO beschweren bei der zuständigen Aufsichtsbehörde: Landesbeauftragte für den Datenschutz und die Informationsfreiheit Saarland, Fritz-Dobisch-Straße 12, 66111 Saarbrücken.</p>
 
-        <h2>8. Stand</h2>
-        <p>Stand: 29. November 2026.</p>
+        <h2>9. Stand</h2>
+        <p>Stand: 16. Dezember 2026.</p>
 
         <p class="page-back"><a href="index.html">← Zurück zur Startseite</a></p>
 
