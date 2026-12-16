@@ -83,7 +83,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261216e">
+  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261216f">
   <script defer src="https://stats.jan-erik-andersen.de/zaehler.js" data-endpunkt="https://stats.jan-erik-andersen.de/zaehler.php"></script>
 </head>
 <body>
@@ -681,6 +681,7 @@
             <div class="donation-actions">
               <a class="button button-primary" id="paypal-link" href="https://www.paypal.me/katzenstimme/25" target="_blank" rel="noopener noreferrer">Mit PayPal spenden</a>
             </div>
+            <p class="zweck-hinweis" id="spenden-zweck-hinweis" hidden></p>
             <p class="absetzbar">Deine Spende ist steuerlich absetzbar.</p>
 
             <p class="bank-intro">Oder per Überweisung:</p>
@@ -689,7 +690,7 @@
               <div class="bank-row"><dt>IBAN</dt><dd>DE09 5919 0000 0118 0940 00</dd></div>
               <div class="bank-row"><dt>BIC</dt><dd>SABADE5SXXX</dd></div>
               <div class="bank-row"><dt>Bank</dt><dd>Bank 1 Saar eG</dd></div>
-              <div class="bank-row"><dt>Zweck</dt><dd>Sonnenhof</dd></div>
+              <div class="bank-row"><dt>Zweck</dt><dd id="spenden-zweck">Sonnenhof</dd></div>
             </dl>
             <div class="donation-actions">
               <button class="button copy-button" type="button" data-copy="DE09591900000118094000">IBAN kopieren</button>
@@ -973,6 +974,18 @@
                 direkt.rel = 'noopener noreferrer';
               }
               direkt.textContent = e.direkt.knopf;
+              // Spende für einen bestimmten Zweck: Zweck der Überweisung im Spendenkasten setzen, Hinweis für PayPal zeigen
+              if (e.direkt.zweck && e.direkt.link === '#spenden') {
+                direkt.addEventListener('click', function () {
+                  var zweck = document.getElementById('spenden-zweck');
+                  var hinweis = document.getElementById('spenden-zweck-hinweis');
+                  if (zweck) zweck.textContent = e.direkt.zweck;
+                  if (hinweis) {
+                    hinweis.textContent = 'Bei PayPal schreib „' + e.direkt.zweck + '“ in die Nachricht, dann kommt deine Spende dort an.';
+                    hinweis.hidden = false;
+                  }
+                });
+              }
               knopf.classList.add('hof-jetzt-nebenlink');
               punkt.append(direkt);
             }

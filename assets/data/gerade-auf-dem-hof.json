@@ -1,5 +1,5 @@
 {
-  "hinweis": "Kasten „Gerade auf dem Hof“ auf der Startseite. Höchstens drei Einträge werden gezeigt, in dieser Reihenfolge. Jeder Eintrag gilt bis einschließlich „bis“ (JJJJ-MM-TT) und verschwindet danach von selbst; „ab“ ist optional. Nur Text und Link zum Instagram-Beitrag, keine Fotos. Gibt es nichts Aktuelles, bleibt der Kasten unsichtbar. Optional „direkt“: {„link“, „knopf“} für einen Weg ohne Instagram-Konto (etwa den Shop oder „#spenden“ für den Spendenbereich dieser Seite); er steht dann als Hauptknopf vorn, der Instagram-Link darunter.",
+  "hinweis": "Kasten „Gerade auf dem Hof“ auf der Startseite. Höchstens drei Einträge werden gezeigt, in dieser Reihenfolge. Jeder Eintrag gilt bis einschließlich „bis“ (JJJJ-MM-TT) und verschwindet danach von selbst; „ab“ ist optional. Nur Text und Link zum Instagram-Beitrag, keine Fotos. Gibt es nichts Aktuelles, bleibt der Kasten unsichtbar. Optional „direkt“: {„link“, „knopf“} für einen Weg ohne Instagram-Konto (etwa den Shop oder „#spenden“ für den Spendenbereich dieser Seite); er steht dann als Hauptknopf vorn, der Instagram-Link darunter. Bei „#spenden“ setzt „zweck“ (z. B. „Sonnenhof, Lemon“) den Zweck der Überweisung im Spendenkasten und zeigt einen Hinweis für PayPal.",
   "eintraege": [
     {
       "titel": "Sonntag, 13. Dezember: WeihNERDSmarkt",
@@ -16,7 +16,8 @@
       "bis": "2026-12-31",
       "direkt": {
         "link": "#spenden",
-        "knopf": "Für Lemon spenden"
+        "knopf": "Für Lemon spenden",
+        "zweck": "Sonnenhof, Lemon"
       }
     },
     {

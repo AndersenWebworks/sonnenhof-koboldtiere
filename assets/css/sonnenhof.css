@@ -2071,6 +2071,7 @@ footer { padding-bottom: 84px; }
 .hof-jetzt-link:hover { color: var(--leaf-text); }
 .hof-jetzt-direkt { padding: 9px 18px; border-radius: 999px; color: var(--paper); background: var(--pine); text-decoration: none; }
 .hof-jetzt-direkt:hover { color: var(--paper); background: var(--moss); }
+.zweck-hinweis { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--leaf); background: var(--cream); color: var(--ink); font-size: 15px; }
 .hof-jetzt-direkt + .hof-jetzt-nebenlink { margin-top: 0; font-weight: 500; font-size: 15px; }
 @media (max-width: 620px) {
   .hof-jetzt { padding-bottom: 48px; }
