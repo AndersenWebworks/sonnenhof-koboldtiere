@@ -83,7 +83,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261216b">
+  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261216d">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -988,6 +988,26 @@
     menuButton.addEventListener('click', () => {
       const isOpen = navigation.classList.toggle('is-open');
       menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Lange Tiergruppen: zuerst sechs Tiere, der Rest über „Alle … zeigen“ (ohne Skript bleiben alle sichtbar)
+    document.querySelectorAll('.animal-group').forEach((gruppe) => {
+      const karten = [...gruppe.querySelectorAll('.animal-note:not(.animal-note-invite)')];
+      if (karten.length <= 6) return;
+      const titel = gruppe.querySelector('.animal-group-title')?.textContent.trim() || 'Tiere';
+      karten.slice(6).forEach((k) => k.classList.add('ist-weiter'));
+      const knopf = document.createElement('button');
+      knopf.type = 'button';
+      knopf.className = 'button button-primary animal-more-button';
+      knopf.textContent = 'Alle ' + karten.length + ' ' + titel + ' zeigen';
+      knopf.addEventListener('click', () => {
+        karten.forEach((k) => k.classList.remove('ist-weiter'));
+        knopf.remove();
+        const erste = karten[6].querySelector('h4');
+        erste.setAttribute('tabindex', '-1');
+        erste.focus({ preventScroll: true });
+      });
+      gruppe.appendChild(knopf);
     });
 
     // Tierfotos legen sich ins Album, sobald sie ins Bild kommen

@@ -603,6 +603,8 @@ h2 {
 .animal-note figure { align-self: stretch; }
 .animal-note .pate-link { margin-top: auto; padding-top: 14px; }
 .animal-note-invite { grid-column: 1 / -1; align-self: start; }
+.animal-note.ist-weiter { display: none; }
+.animal-more-button { display: flex; margin: 44px auto 0; }
 .animal-head .animal-count:first-child { margin-top: 0; }
 .animal-more { margin-top: 10px; }
 .animal-more summary {
