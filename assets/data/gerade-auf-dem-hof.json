@@ -1,5 +1,5 @@
 {
-  "hinweis": "Kasten „Gerade auf dem Hof“ auf der Startseite. Höchstens drei Einträge werden gezeigt, in dieser Reihenfolge. Jeder Eintrag gilt bis einschließlich „bis“ (JJJJ-MM-TT) und verschwindet danach von selbst; „ab“ ist optional. Nur Text und Link zum Instagram-Beitrag, keine Fotos. Gibt es nichts Aktuelles, bleibt der Kasten unsichtbar.",
+  "hinweis": "Kasten „Gerade auf dem Hof“ auf der Startseite. Höchstens drei Einträge werden gezeigt, in dieser Reihenfolge. Jeder Eintrag gilt bis einschließlich „bis“ (JJJJ-MM-TT) und verschwindet danach von selbst; „ab“ ist optional. Nur Text und Link zum Instagram-Beitrag, keine Fotos. Gibt es nichts Aktuelles, bleibt der Kasten unsichtbar. Optional „direkt“: {„link“, „knopf“} für einen Weg ohne Instagram-Konto (etwa den Shop); er steht dann als Hauptknopf vorn, der Instagram-Link darunter.",
   "eintraege": [
     {
       "titel": "Sonntag, 13. Dezember: WeihNERDSmarkt",
@@ -17,10 +17,14 @@
     },
     {
       "titel": "Koboldhoodies für den Winter",
-      "text": "Der New World Guardians Store hat Hoodies und Sweater mit Lemon, Hunter und Murron gestaltet. Von jedem Einkauf gehen 20 Prozent als Spende an uns.",
+      "text": "Der New World Guardians Store hat T-Shirts, Hoodies und Sweater mit Lemon, Hunter und Murron gestaltet. Von jedem Einkauf gehen 20 Prozent als Spende an uns.",
       "link": "https://www.instagram.com/sonnenhof_der_koboldtiere/reel/DgkFvf6sXy9/",
-      "quelle": "Laras Beitrag vom 05.12.2026 (als Werbeanzeige gekennzeichnet)",
-      "bis": "2026-12-31"
+      "quelle": "Laras Beitrag vom 05.12.2026 (als Werbeanzeige gekennzeichnet); Shop-Seite „Kobold Guardians Kollektion“ geprüft am 16.12.2026 (6 Teile: T-Shirt, Sweater, Hoodie, je „Kobold Guardians“ und „Leave No One Behind“)",
+      "bis": "2026-12-31",
+      "direkt": {
+        "link": "https://newworldguardians.com/collections/kobold-guardians-collection-organic-cotton-impact-styles",
+        "knopf": "Zur Kollektion im Shop"
+      }
     }
   ]
 }

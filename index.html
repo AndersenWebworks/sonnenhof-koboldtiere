@@ -83,7 +83,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261216d">
+  <link rel="stylesheet" href="assets/css/sonnenhof.css?v=20261216e">
   <script defer src="https://stats.jan-erik-andersen.de/zaehler.js" data-endpunkt="https://stats.jan-erik-andersen.de/zaehler.php"></script>
 </head>
 <body>
@@ -962,7 +962,19 @@
             knopf.target = '_blank';
             knopf.rel = 'noopener noreferrer';
             knopf.textContent = e.knopf || 'Zum Beitrag auf Instagram';
-            punkt.append(titel, text, knopf);
+            punkt.append(titel, text);
+            // Direkter Weg ohne Instagram-Konto (etwa ein Shop), steht dann vorn; Instagram bleibt als zweiter Link
+            if (e.direkt && /^https:\/\//.test(e.direkt.link || '') && e.direkt.knopf) {
+              var direkt = document.createElement('a');
+              direkt.className = 'hof-jetzt-link hof-jetzt-direkt';
+              direkt.href = e.direkt.link;
+              direkt.target = '_blank';
+              direkt.rel = 'noopener noreferrer';
+              direkt.textContent = e.direkt.knopf;
+              knopf.classList.add('hof-jetzt-nebenlink');
+              punkt.append(direkt);
+            }
+            punkt.append(knopf);
             liste.appendChild(punkt);
           });
           bereich.hidden = false;

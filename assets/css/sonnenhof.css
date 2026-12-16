@@ -2069,6 +2069,9 @@ footer { padding-bottom: 84px; }
 .hof-jetzt-liste p { margin: 0; color: var(--muted); line-height: 1.55; }
 .hof-jetzt-link { margin-top: auto; align-self: flex-start; padding-top: 4px; color: var(--pine-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .hof-jetzt-link:hover { color: var(--leaf-text); }
+.hof-jetzt-direkt { padding: 9px 18px; border-radius: 999px; color: var(--paper); background: var(--pine); text-decoration: none; }
+.hof-jetzt-direkt:hover { color: var(--paper); background: var(--moss); }
+.hof-jetzt-direkt + .hof-jetzt-nebenlink { margin-top: 0; font-weight: 500; font-size: 15px; }
 @media (max-width: 620px) {
   .hof-jetzt { padding-bottom: 48px; }
 }
