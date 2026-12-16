@@ -1,5 +1,5 @@
 {
-  "hinweis": "Kasten „Gerade auf dem Hof“ auf der Startseite. Höchstens drei Einträge werden gezeigt, in dieser Reihenfolge. Jeder Eintrag gilt bis einschließlich „bis“ (JJJJ-MM-TT) und verschwindet danach von selbst; „ab“ ist optional. Nur Text und Link zum Instagram-Beitrag, keine Fotos. Gibt es nichts Aktuelles, bleibt der Kasten unsichtbar. Optional „direkt“: {„link“, „knopf“} für einen Weg ohne Instagram-Konto (etwa den Shop); er steht dann als Hauptknopf vorn, der Instagram-Link darunter.",
+  "hinweis": "Kasten „Gerade auf dem Hof“ auf der Startseite. Höchstens drei Einträge werden gezeigt, in dieser Reihenfolge. Jeder Eintrag gilt bis einschließlich „bis“ (JJJJ-MM-TT) und verschwindet danach von selbst; „ab“ ist optional. Nur Text und Link zum Instagram-Beitrag, keine Fotos. Gibt es nichts Aktuelles, bleibt der Kasten unsichtbar. Optional „direkt“: {„link“, „knopf“} für einen Weg ohne Instagram-Konto (etwa den Shop oder „#spenden“ für den Spendenbereich dieser Seite); er steht dann als Hauptknopf vorn, der Instagram-Link darunter.",
   "eintraege": [
     {
       "titel": "Sonntag, 13. Dezember: WeihNERDSmarkt",
@@ -10,10 +10,14 @@
     },
     {
       "titel": "Lemons Ellbogen",
-      "text": "Lemon hat eine Ellbogendysplasie. Für ein CT ihrer Ellbogen musste sie in Narkose. Wenn du sie dabei unterstützen magst, stehen Spendenkonto und PayPal im Beitrag.",
+      "text": "Lemon hat eine Ellbogendysplasie. Für ein CT ihrer Ellbogen musste sie in Narkose. Wenn du sie dabei unterstützen magst, kannst du direkt hier auf der Seite spenden, per Überweisung oder PayPal.",
       "link": "https://www.instagram.com/sonnenhof_der_koboldtiere/p/Dgnks9_sstV/",
-      "quelle": "Laras Beitrag vom 06.12.2026",
-      "bis": "2026-12-31"
+      "quelle": "Laras Beitrag vom 06.12.2026; Konto und PayPal im Beitrag sind dieselben wie im Spendenbereich der Seite (geprüft 16.12.2026)",
+      "bis": "2026-12-31",
+      "direkt": {
+        "link": "#spenden",
+        "knopf": "Für Lemon spenden"
+      }
     },
     {
       "titel": "Koboldhoodies für den Winter",

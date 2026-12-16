@@ -963,13 +963,15 @@
             knopf.rel = 'noopener noreferrer';
             knopf.textContent = e.knopf || 'Zum Beitrag auf Instagram';
             punkt.append(titel, text);
-            // Direkter Weg ohne Instagram-Konto (etwa ein Shop), steht dann vorn; Instagram bleibt als zweiter Link
-            if (e.direkt && /^https:\/\//.test(e.direkt.link || '') && e.direkt.knopf) {
+            // Direkter Weg ohne Instagram-Konto (etwa ein Shop oder #spenden auf dieser Seite), steht dann vorn; Instagram bleibt als zweiter Link
+            if (e.direkt && /^(https:\/\/|#)/.test(e.direkt.link || '') && e.direkt.knopf) {
               var direkt = document.createElement('a');
               direkt.className = 'hof-jetzt-link hof-jetzt-direkt';
               direkt.href = e.direkt.link;
-              direkt.target = '_blank';
-              direkt.rel = 'noopener noreferrer';
+              if (e.direkt.link.charAt(0) !== '#') {
+                direkt.target = '_blank';
+                direkt.rel = 'noopener noreferrer';
+              }
               direkt.textContent = e.direkt.knopf;
               knopf.classList.add('hof-jetzt-nebenlink');
               punkt.append(direkt);
